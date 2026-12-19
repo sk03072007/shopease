@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase - Online Shopping</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<!-- TOP NAVBAR -->
+<header class="navbar" id="home"></header>
+
+    <div class="logo">
+        Shop<span>Ease</span>
+    </div>
+
+    <div class="location">
+        <i data-lucide="map-pin"></i>
+        <div>
+            <small>Deliver to</small>
+            <b>India</b>
+        </div>
+    </div>
+
+    <div class="search-box">
+        <select id="search-category">
+            <option value="all">All</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Home">Home</option>
+            <option value="Beauty">Beauty</option>
+        </select>
+
+        <input type="text" id="search-input"
+            placeholder="Search for products, brands and more...">
+
+        <button onclick="searchProducts()">
+            <i data-lucide="search"></i>
+        </button>
+    </div>
+
+    <div class="nav-actions">
+
+        <button onclick="showLogin()">
+            <i data-lucide="user-round"></i>
+            <span id="login-label">Login</span>
+        </button>
+
+        <button onclick="showOrders()">
+    <i data-lucide="package"></i>
+    <span>Orders</span>
+</button>
+
+        <button onclick="showWishlist()">
+            <i data-lucide="heart"></i>
+            <span>Wishlist</span>
+        </button>
+
+        <button onclick="showCart()">
+            <i data-lucide="shopping-cart"></i>
+            <span>Cart (<b id="cart-count">0</b>)</span>
+        </button>
+
+    </div>
+
+</header>
+
+<!-- CATEGORY NAVIGATION -->
+<nav class="category-nav">
+
+    <a href="#products" onclick="filterCategory('all')">All</a>
+    <a href="#products" onclick="filterCategory('Electronics')">Electronics</a>
+    <a href="#products" onclick="filterCategory('Fashion')">Fashion</a>
+    <a href="#products" onclick="filterCategory('Home')">Home & Kitchen</a>
+    <a href="#products" onclick="filterCategory('Beauty')">Beauty</a>
+    <a href="#products" onclick="filterCategory('Accessories')">Accessories</a>
+    <a href="#products" onclick="filterCategory('Footwear')">Footwear</a>
+
+    <a href="#offers">Today's Deals</a>
+
+</nav>
+
+<!-- HERO BANNER -->
+<section class="hero" id="offers">
+
+    <div class="hero-content">
+
+        <p class="offer-tag">MEGA SHOPPING FESTIVAL</p>
+
+        <h1>Big Deals.<br>
+            Bigger Savings!</h1>
+
+        <p>
+            Discover your favourite products at
+            unbelievable prices.
+        </p>
+
+        <h2>UP TO 70% OFF</h2>
+
+        <a href="#products" class="shop-btn">
+            Shop Now <i data-lucide="arrow-right"></i>
+        </a>
+
+    </div>
+
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?w=900"
+             alt="Shopping offers">
+    </div>
+
+</section>
+
+<!-- CATEGORY SECTION -->
+<section class="categories-section">
+
+    <h2>Shop by Category</h2>
+
+    <div class="category-container">
+
+        <div class="category-card" onclick="filterCategory('Electronics')">
+            <div>📱</div>
+            <p>Electronics</p>
+        </div>
+
+        <div class="category-card" onclick="filterCategory('Fashion')">
+            <div>👕</div>
+            <p>Fashion</p>
+        </div>
+
+        <div class="category-card" onclick="filterCategory('Home')">
+            <div>🏠</div>
+            <p>Home</p>
+        </div>
+
+        <div class="category-card" onclick="filterCategory('Beauty')">
+            <div>💄</div>
+            <p>Beauty</p>
+        </div>
+
+        <div class="category-card" onclick="filterCategory('Accessories')">
+            <div>⌚</div>
+            <p>Accessories</p>
+        </div>
+
+        <div class="category-card" onclick="filterCategory('Footwear')">
+            <div>👟</div>
+            <p>Footwear</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PRODUCT SECTION -->
+<section class="products-section" id="products">
+
+    <div class="section-title">
+        <div>
+            <h2>Best Deals For You</h2>
+            <p>Discover products you'll love.</p>
+        </div>
+
+        <select id="sort-products" onchange="sortProducts()">
+            <option value="default">Sort By</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="rating">Customer Rating</option>
+        </select>
+    </div>
+
+    <div class="product-container" id="product-list"></div>
+
+    <p id="no-products" class="empty-message" hidden>
+        No products found!
+    </p>
+
+</section>
+
+<!-- PRODUCT DETAILS MODAL -->
+<div class="modal" id="product-modal">
+    <div class="modal-content">
+
+        <button class="close" onclick="closeModal('product-modal')">&times;</button>
+
+        <div id="product-details"></div>
+
+    </div>
+</div>
+
+<!-- CART MODAL -->
+<div class="modal" id="cart-modal">
+    <div class="modal-content">
+
+        <button class="close" onclick="closeModal('cart-modal')">&times;</button>
+
+        <h2><i data-lucide="shopping-cart"></i> My Shopping Cart</h2>
+
+        <div id="cart-items"></div>
+
+        <h3 id="cart-total">Total: ₹0</h3>
+
+        <button class="primary-btn" onclick="checkout()">
+            Proceed to Checkout
+        </button>
+
+    </div>
+</div>
+
+<!-- WISHLIST MODAL -->
+<div class="modal" id="wishlist-modal">
+    <div class="modal-content">
+
+        <button class="close" onclick="closeModal('wishlist-modal')">&times;</button>
+
+        <h2>My Wishlist ❤️</h2>
+
+        <div id="wishlist-items"></div>
+
+    </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="login-modal">
+    <div class="modal-content">
+
+        <button class="close" onclick="closeModal('login-modal')">&times;</button>
+
+        <h2>Welcome Back!</h2>
+
+        <input type="email" id="login-email" placeholder="Email Address">
+
+        <input type="password" id="login-password" placeholder="Password">
+
+        <button class="primary-btn" onclick="login()">Login</button>
+
+        <p>Don't have an account?
+            <a href="#" onclick="showRegister()">Register</a>
+        </p>
+
+    </div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="modal" id="register-modal">
+    <div class="modal-content">
+
+        <button class="close" onclick="closeModal('register-modal')">&times;</button>
+
+        <h2>Create Account</h2>
+
+        <input type="text" id="reg-name" placeholder="Full Name">
+
+        <input type="email" id="reg-email" placeholder="Email Address">
+
+        <input type="password" id="reg-password" placeholder="Password">
+
+        <button class="primary-btn" onclick="register()">Create Account</button>
+
+    </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkout-modal">
+    <div class="modal-content">
+
+        <button class="close" onclick="closeModal('checkout-modal')">&times;</button>
+
+        <h2>Delivery Details</h2>
+
+        <input type="text" id="ship-name" placeholder="Full Name">
+        <input type="tel" id="ship-phone" placeholder="Phone Number (10 digits)">
+        <input type="text" id="ship-address" placeholder="Address">
+        <input type="text" id="ship-city" placeholder="City">
+        <input type="text" id="ship-pincode" placeholder="Pincode (6 digits)">
+
+        <button class="primary-btn" onclick="placeOrder()">Place Order</button>
+
+    </div>
+</div>
+
+<!-- ORDERS MODAL -->
+<div class="modal" id="orders-modal">
+    <div class="modal-content">
+
+        <button class="close" onclick="closeModal('orders-modal')">&times;</button>
+
+        <h2>My Orders</h2>
+
+        <div id="orders-list"></div>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <h2>ShopEase</h2>
+            <p>Your one-stop destination for online shopping.</p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a href="#home">Home</a>
+            <a href="#products">Products</a>
+            <a href="#offers">Offers</a>
+        </div>
+
+        <div>
+            <h3>Customer Service</h3>
+            <p>Contact Us</p>
+            <p>About Us</p>
+            <p>Privacy Policy</p>
+        </div>
+
+    </div>
+
+    <p class="copyright">
+        © 2026 ShopEase. All Rights Reserved.
+    </p>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
