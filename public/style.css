@@ -591,15 +591,35 @@ footer {
 
 @media(max-width: 600px) {
     .navbar {
-        padding: 12px;
-    }
-
-    .nav-actions {
+        padding: 10px 12px;
         gap: 10px;
     }
 
+    .logo {
+        font-size: 22px;
+    }
+
+    .nav-actions {
+        flex: 1;
+        justify-content: flex-end;
+        gap: 12px;
+    }
+
     .nav-actions button {
-        font-size: 11px;
+        flex-direction: column;
+        gap: 2px;
+        font-size: 10px;
+    }
+
+    .nav-actions button svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    #login-label {
+        max-width: 55px;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     .location {
@@ -661,18 +681,4 @@ footer {
         align-items: flex-start;
         flex-direction: column;
     }
-}
-
-.toast {
-    position: fixed;
-    bottom: 25px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #172b4d;
-    color: white;
-    padding: 12px 22px;
-    border-radius: 8px;
-    font-size: 14px;
-    z-index: 300;
-    animation: popup .25s ease;
 }
