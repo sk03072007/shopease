@@ -1,3 +1,7 @@
+## Live Demo
+https://shopease-drbt.onrender.com
+
+Test account: (register a new one, or create a demo user and write its email and password here)
 # ShopEase - Online Shopping Website
 
 A full-stack e-commerce web application where users can browse products, manage a cart and wishlist, register and log in securely, and place orders.
